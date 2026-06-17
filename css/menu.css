@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+* {box-sizing: border-box; margin: 0; padding: 0;}
+
+body {min-height: 100vh; display: flex; flex-direction: column; background: #202020;}
+
+#container_principal {display: flex; width: 100%;}
+#cabecalho {background: #202020; width: 100%; display: flex; align-items: center; position: fixed; top: 0;}
+#cabecalho img {width: 140px; margin-left: 10px;}
+
+.pesquisa {
+    border: 2px solid darkgray; border-radius: 14px;
+    color: darkgray; width: 540px; height: 35px; gap: 350px;
+    display: flex; justify-content: space-evenly;
+    align-items: center; position: absolute; right: 30%;
+}
+.pesquisa:hover {cursor: pointer;}
+.pesquisa p:hover {text-decoration: underline 1px rgb(255, 255, 255); font-size: 18px;}
+
+.nav-lateral {
+    width: 280px; height: 90vh; background: #202020;
+    display: flex; flex-direction: column; align-items: center;
+    position: fixed; right: 0; bottom: 0;
+}
+
+.nav-lateral ul {width: 260px; list-style-type: none; margin-top: 24px; border: 1px solid rgb(255, 255, 255, 0.6); border-radius: 12px; padding: 12px;}
+
+.menu-itens {
+    display: flex; margin-bottom: 10px; text-decoration: none;
+    color: #fff; font-family: "Inter"; font-size: 14px; gap: 8px;
+}
+.menu-itens:hover {text-decoration: underline rgb(246, 5, 5) 1px;}
+.menu-itens img {border-radius: 8px;}
+.menu-itens img:hover {width: 125px; box-shadow: 0 0 12px #fff;}
+.menu-itens p {margin-top: 3px; font-size: 12px; font-weight: 600;}
+.nav-lateral h6 {color: #fff; text-align: center; font-size: 10px; margin-top: 0px;}
+
+#corpo_multavel {margin: 78px 280px 0 0; width: 100%; color: #fff;}
+#mobile, #menu_lateral_mobile {display: none;}
+
+@media screen and (max-width: 1200px) {
+    .pesquisa {right: 30%;}
+}
+
+@media screen and (max-width: 992px) {
+    .pesquisa {right: 30%; width: 400px; gap: 260px;}
+}
+
+@media screen and (max-width: 860px) {
+    .pesquisa {right: 30%; width: 300px; gap: 150px;}
+
+    #menu_lateral_notMobile {display: none;}
+    #mobile {display: flex; color: darkgray; position: absolute; right: 5%;}
+    #mobile:hover {cursor: pointer;}
+    #menu_lateral_mobile.active {display: flex;}
+    #corpo_multavel {width: 100%; margin-right: 0; transition: .3s;}
+    #corpo_multavel.menu-fechado {width: calc(100% - 280px); margin-right: 280px;}
+}
+
+@media screen and (max-width: 660px) {
+    .pesquisa {right: 15%; width: 240px; gap: 100px;}
+}
